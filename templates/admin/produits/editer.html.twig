@@ -1,0 +1,138 @@
+{# templates/admin/produits/editer.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Éditer {{ produit.nom }}{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">
+            <i class="bi bi-pencil"></i> Éditer le produit
+        </h1>
+
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Modification du produit #{{ produit.id }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" id="editProduitForm">
+                    <div class="mb-3">
+                        <label for="nom" class="form-label">Nom du produit *</label>
+                        <input type="text" class="form-control" id="nom" name="nom" 
+                               value="{{ produit.nom }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" 
+                                  rows="4">{{ produit.description }}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="prix" class="form-label">Prix (€) *</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="prix" name="prix" 
+                                           step="0.01" min="0" value="{{ produit.prix }}" required>
+                                    <span class="input-group-text">€</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="stock" class="form-label">Stock *</label>
+                                <input type="number" class="form-control" id="stock" name="stock" 
+                                       min="0" value="{{ produit.stock }}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Image du produit</label>
+                        
+                        {% if produit.image %}
+                            <div class="mb-2">
+                                <p>Image actuelle :</p>
+                                <img src="{{ asset('uploads/produits/' ~ produit.image) }}" 
+                                     alt="{{ produit.nom }}" 
+                                     class="img-thumbnail" style="max-height: 200px;">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" 
+                                           name="remove_image" id="remove_image">
+                                    <label class="form-check-label" for="remove_image">
+                                        Supprimer l'image actuelle
+                                    </label>
+                                </div>
+                            </div>
+                            <p class="text-muted">Ou télécharger une nouvelle image :</p>
+                        {% endif %}
+                        
+                        <input type="file" class="form-control" id="image" name="image" 
+                               accept="image/*">
+                        <div class="form-text">
+                            Formats acceptés: JPG, PNG, GIF. Taille maximale: 2MB.
+                        </div>
+                        <div class="mt-2">
+                            <img id="imagePreview" src="#" alt="Aperçu de la nouvelle image" 
+                                 class="img-thumbnail d-none" style="max-height: 200px;">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ path('admin_produits') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Retour à la liste
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block javascripts %}
+<script>
+// Aperçu de la nouvelle image
+document.getElementById('image').addEventListener('change', function(e) {
+    const preview = document.getElementById('imagePreview');
+    const file = e.target.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.classList.remove('d-none');
+        }
+        
+        reader.readAsDataURL(file);
+    } else {
+        preview.classList.add('d-none');
+    }
+});
+
+// Validation du formulaire
+document.getElementById('editProduitForm').addEventListener('submit', function(e) {
+    const prix = parseFloat(document.getElementById('prix').value);
+    const stock = parseInt(document.getElementById('stock').value);
+    
+    if (prix <= 0) {
+        e.preventDefault();
+        alert('Le prix doit être supérieur à 0.');
+        return false;
+    }
+    
+    if (stock < 0) {
+        e.preventDefault();
+        alert('Le stock ne peut pas être négatif.');
+        return false;
+    }
+    
+    return true;
+});
+</script>
+{% endblock %}
+{% endblock %}

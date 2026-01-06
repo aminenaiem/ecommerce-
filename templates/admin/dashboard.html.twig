@@ -1,0 +1,152 @@
+{# templates/admin/dashboard.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord Admin{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="mb-4">
+            <i class="bi bi-speedometer2"></i> Tableau de bord Administrateur
+        </h1>
+        <p class="text-muted">Bienvenue dans l'interface d'administration</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Produits</h5>
+                        <p class="card-text">Gestion des produits</p>
+                    </div>
+                    <i class="bi bi-box-seam" style="font-size: 2.5rem;"></i>
+                </div>
+                <a href="{{ path('admin_produits') }}" class="btn btn-light btn-sm w-100 mt-3">
+                    <i class="bi bi-arrow-right"></i> Gérer
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Commandes</h5>
+                        <p class="card-text">Suivi des commandes</p>
+                    </div>
+                    <i class="bi bi-cart-check" style="font-size: 2.5rem;"></i>
+                </div>
+                <a href="{{ path('admin_commandes') }}" class="btn btn-light btn-sm w-100 mt-3">
+                    <i class="bi bi-arrow-right"></i> Voir
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Utilisateurs</h5>
+                        <p class="card-text">Gestion des comptes</p>
+                    </div>
+                    <i class="bi bi-people" style="font-size: 2.5rem;"></i>
+                </div>
+                <a href="#" class="btn btn-light btn-sm w-100 mt-3">
+                    <i class="bi bi-arrow-right"></i> Gérer
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Statistiques</h5>
+                        <p class="card-text">Vue d'ensemble</p>
+                    </div>
+                    <i class="bi bi-bar-chart" style="font-size: 2.5rem;"></i>
+                </div>
+                <a href="#" class="btn btn-light btn-sm w-100 mt-3">
+                    <i class="bi bi-arrow-right"></i> Voir
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Statistiques rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="text-primary">25</h3>
+                            <p class="text-muted mb-0">Produits en stock</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="text-success">8</h3>
+                            <p class="text-muted mb-0">Commandes en attente</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="text-warning">€1,250</h3>
+                            <p class="text-muted mb-0">Chiffre du mois</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="text-info">42</h3>
+                            <p class="text-muted mb-0">Nouveaux clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Actions rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ path('admin_produit_nouveau') }}" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-circle"></i> Ajouter un produit
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ path('admin_commandes') }}" class="btn btn-success w-100">
+                            <i class="bi bi-cart-check"></i> Voir les commandes
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="#" class="btn btn-info w-100">
+                            <i class="bi bi-graph-up"></i> Voir les statistiques
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

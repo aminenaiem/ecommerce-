@@ -1,0 +1,137 @@
+{# templates/admin/commandes/voir.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Commande #{{ commande.id }}{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>
+            <i class="bi bi-receipt"></i> Commande #{{ commande.id }}
+        </h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ path('admin_commandes') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour aux commandes
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Détails de la commande</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produit</th>
+                                <th class="text-center">Prix unitaire</th>
+                                <th class="text-center">Quantité</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ligne in commande.ligneCommandes %}
+                            <tr>
+                                <td>
+                                    <strong>{{ ligne.produit.nom }}</strong><br>
+                                    <small class="text-muted">{{ ligne.produit.description|slice(0, 50) }}...</small>
+                                </td>
+                                <td class="text-center">
+                                    {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary rounded-pill">
+                                        {{ ligne.quantite }}
+                                    </span>
+                                </td>
+                                <td class="text-end fw-bold">
+                                    {{ ligne.getSousTotal()|number_format(2, ',', ' ') }} €
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <th colspan="3" class="text-end">Total de la commande :</th>
+                                <th class="text-end text-success">
+                                    {{ commande.total|number_format(2, ',', ' ') }} €
+                                </th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Informations client</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Nom :</strong><br>
+                    {{ commande.utilisateur.nom }}
+                </div>
+                <div class="mb-3">
+                    <strong>Email :</strong><br>
+                    <a href="mailto:{{ commande.utilisateur.email }}">
+                        {{ commande.utilisateur.email }}
+                    </a>
+                </div>
+                <div class="mb-3">
+                    <strong>Date de commande :</strong><br>
+                    {{ commande.dateCommande|date('d/m/Y à H:i') }}
+                </div>
+                <div class="mb-3">
+                    <strong>Statut actuel :</strong><br>
+                    {% set badge_class = 
+                        commande.statut == 'EN_ATTENTE' ? 'bg-warning' :
+                        commande.statut == 'CONFIRMEE' ? 'bg-success' :
+                        commande.statut == 'EXPEDIEE' ? 'bg-info' :
+                        commande.statut == 'ANNULEE' ? 'bg-danger' :
+                        'bg-secondary'
+                    %}
+                    <span class="badge {{ badge_class }} fs-6">{{ commande.statut }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Modifier le statut</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ path('admin_commande_statut', {'id': commande.id}) }}">
+                    <div class="mb-3">
+                        <label for="statut" class="form-label">Nouveau statut</label>
+                        <select class="form-select" id="statut" name="statut" required>
+                            <option value="EN_ATTENTE" {% if commande.statut == 'EN_ATTENTE' %}selected{% endif %}>
+                                En attente
+                            </option>
+                            <option value="CONFIRMEE" {% if commande.statut == 'CONFIRMEE' %}selected{% endif %}>
+                                Confirmée
+                            </option>
+                            <option value="EXPEDIEE" {% if commande.statut == 'EXPEDIEE' %}selected{% endif %}>
+                                Expédiée
+                            </option>
+                            <option value="ANNULEE" {% if commande.statut == 'ANNULEE' %}selected{% endif %}>
+                                Annulée
+                            </option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-check-circle"></i> Mettre à jour
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

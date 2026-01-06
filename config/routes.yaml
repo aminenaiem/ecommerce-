@@ -1,0 +1,79 @@
+# config/routes.yaml
+controllers:
+    resource: ../src/Controller/
+    type: attribute
+
+# Routes principales
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+    methods: GET
+
+# Routes de sécurité - version anglaise (par défaut)
+app_login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+    methods: [GET, POST]
+
+app_logout:
+    path: /logout
+    controller: App\Controller\SecurityController::logout
+    methods: GET
+
+app_register:
+    path: /register
+    controller: App\Controller\SecurityController::register
+    methods: [GET, POST]
+
+# Routes de sécurité - version française (alias)
+app_login_fr:
+    path: /connexion
+    controller: App\Controller\SecurityController::login
+    methods: [GET, POST]
+
+app_logout_fr:
+    path: /deconnexion
+    controller: App\Controller\SecurityController::logoutFr
+    methods: GET
+
+app_register_fr:
+    path: /inscription
+    controller: App\Controller\SecurityController::register
+    methods: [GET, POST]
+
+# Routes panier
+app_panier:
+    path: /panier
+    controller: App\Controller\PanierController::index
+    methods: GET
+
+app_panier_ajouter:
+    path: /panier/ajouter/{id}
+    controller: App\Controller\PanierController::ajouter
+    methods: GET
+    requirements:
+        id: '\d+'
+
+app_panier_modifier:
+    path: /panier/modifier/{id}
+    controller: App\Controller\PanierController::modifier
+    methods: [POST]
+    requirements:
+        id: '\\d+'
+
+app_panier_supprimer:
+    path: /panier/supprimer/{id}
+    controller: App\Controller\PanierController::supprimer
+    methods: GET
+    requirements:
+        id: '\d+'
+
+app_panier_vider:
+    path: /panier/vider
+    controller: App\Controller\PanierController::vider
+    methods: GET
+
+app_commande_valider:
+    path: /commande/valider
+    controller: App\Controller\PanierController::validerCommande
+    methods: GET
